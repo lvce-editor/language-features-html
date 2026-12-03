@@ -82,6 +82,16 @@ await replace(
   '../../../${path}',
   '../${path}',
 )
+await replace(
+  join(extensionDistPath, 'html-worker', 'dist', 'htmlWorkerMain.js'),
+  '../../../dist/htmlFormatterMain.js',
+  './htmlFormatterMain.js',
+)
+await bundleJs(
+  join(root, 'packages', 'html-worker', 'src', 'htmlFormatterMain.js'),
+  join(extensionDistPath, 'html-worker', 'dist', 'htmlFormatterMain.js'),
+  false,
+)
 
 const typeScriptLibPath = join(root, 'node_modules', 'typescript', 'lib')
 const typeScriptPath = join(root, 'node_modules', 'typescript')

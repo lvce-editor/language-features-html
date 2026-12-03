@@ -123,6 +123,17 @@ await replace(
   '../../typescript/lib',
 )
 await replace(bundledHtmlWorkerMain, '../../../${path}', '../${path}')
+await replace(
+  bundledHtmlWorkerMain,
+  '../../../dist/htmlFormatterMain.js',
+  './htmlFormatterMain.js',
+)
+
+await bundleJs(
+  join(htmlWorker, 'src', 'htmlFormatterMain.js'),
+  join(root, 'dist', 'html-worker', 'dist', 'htmlFormatterMain.js'),
+  false,
+)
 
 await validateProductionExtension(join(root, 'dist'))
 

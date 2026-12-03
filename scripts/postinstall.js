@@ -34,6 +34,21 @@ const bundledHtmlWorkerMain = join(
   'htmlWorkerMain.js',
 )
 
+const htmlFormatterMain = join(
+  root,
+  'packages',
+  'html-worker',
+  'src',
+  'htmlFormatterMain.js',
+)
+const bundledHtmlFormatterMain = join(
+  root,
+  'packages',
+  'html-worker',
+  'dist',
+  'htmlFormatterMain.js',
+)
+
 const replaceAll = (filePath, occurrence, replacement) => {
   const oldContent = readFileSync(filePath, 'utf8')
   const newContent = oldContent.replaceAll(occurrence, replacement)
@@ -108,6 +123,12 @@ const main = async () => {
     '../../../node_modules/typescript/lib',
   )
   replaceAll(bundledHtmlWorkerMain, '../../../${path}', '../${path}')
+  replaceAll(
+    bundledHtmlWorkerMain,
+    '../../../dist/htmlFormatterMain.js',
+    './htmlFormatterMain.js',
+  )
+  await bundleJs(htmlFormatterMain, bundledHtmlFormatterMain)
 }
 
 await main()
