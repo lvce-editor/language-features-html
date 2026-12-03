@@ -7,12 +7,14 @@ import {
   registerCompletionProvider,
   registerDefinitionProvider,
   registerDocumentSymbolProvider,
+  registerHoverProvider,
   registerTabCompletionProvider,
 } from '@lvce-editor/api'
 import * as ClosingTagProvider from './parts/ExtensionHostClosingTagProviderHtml/ExtensionHostClosingTagProviderHtml.js'
 import * as CompletionProvider from './parts/ExtensionHostCompletionProviderHtml/ExtensionHostCompletionProviderHtml.js'
 import * as CommentProvider from './parts/ExtensionHostCommentProviderHtml/ExtensionHostCommentProviderHtml.js'
 import * as DocumentSymbolProvider from './parts/ExtensionHostDocumentSymbolProviderHtml/ExtensionHostDocumentSymbolProviderHtml.js'
+import * as HoverProvider from './parts/ExtensionHostHoverProviderHtml/ExtensionHostHoverProviderHtml.js'
 import * as DefinitionProvider from './parts/ExtensionHostDefinitionProviderHtml/ExtensionHostDefinitionProviderHtml.js'
 import * as ExtensionHostCommandWrapTag from './parts/ExtensionHostCommandWrapTag/ExtensionHostCommandWrapTag.js'
 import * as TabCompletionProvider from './parts/ExtensionHostTabCompletionHtml/ExtensionHostTabCompletionHtml.js'
@@ -40,6 +42,10 @@ export const activate = async () => {
   registerDocumentSymbolProvider({
     ...DocumentSymbolProvider,
     id: 'html.provideDocumentSymbols.html',
+  })
+  registerHoverProvider({
+    ...HoverProvider,
+    id: 'html.provideHover.html',
   })
   registerCommentProvider({
     ...CommentProvider,

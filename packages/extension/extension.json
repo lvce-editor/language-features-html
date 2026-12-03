@@ -11,13 +11,20 @@
     "onLanguage:handlebars",
     "onClosingTag:html",
     "onDefinition:html",
-    "onDocumentSymbol:html"
+    "onDocumentSymbol:html",
+    "onHover:html"
   ],
   "browser": "dist/languageFeaturesHtmlMain.js",
   "isolated": true,
   "completionProviders": [
     {
       "id": "html.provideCompletions.html",
+      "languageId": "html"
+    }
+  ],
+  "hoverProviders": [
+    {
+      "id": "html.provideHover.html",
       "languageId": "html"
     }
   ],
