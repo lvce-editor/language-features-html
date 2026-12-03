@@ -4,3 +4,4 @@ export const GetStylesheetPathCompletionContext = 'Html.getStylesheetPathComplet
 export const GetClosingTag = 'Html.getClosingTag'
 export const GetDefinition = 'Html.getDefinition'
 export const WrapTag = 'Html.wrapTag'
+export const GetDocumentSymbols = 'Html.getDocumentSymbols'

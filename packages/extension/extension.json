@@ -10,7 +10,8 @@
     "onCommand:html.wrapTag",
     "onLanguage:handlebars",
     "onClosingTag:html",
-    "onDefinition:html"
+    "onDefinition:html",
+    "onDocumentSymbol:html"
   ],
   "browser": "dist/languageFeaturesHtmlMain.js",
   "isolated": true,
