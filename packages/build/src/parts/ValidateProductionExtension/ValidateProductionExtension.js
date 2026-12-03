@@ -6,6 +6,7 @@ export const validateProductionExtension = async (extensionPath) => {
   const bundledScripts = [
     'dist/languageFeaturesHtmlMain.js',
     'html-worker/dist/htmlWorkerMain.js',
+    'html-worker/dist/htmlFormatterMain.js',
     'typescript/lib/typescript-esm.js',
   ]
   const manifest = JSON.parse(
@@ -18,6 +19,8 @@ export const validateProductionExtension = async (extensionPath) => {
     'html-worker/data/html-attributes.json',
     'html-worker/data/css-properties.json',
     'html-worker/data/lorem-ipsum.json',
+    'html-worker/data/hover/html-tags.json',
+    'html-worker/data/hover/html-attributes.json',
     'typescript/lib/lib.d.ts',
   ]) {
     assert.ok((await stat(join(extensionPath, requiredPath))).isFile())

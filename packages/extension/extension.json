@@ -22,6 +22,12 @@
       "languageId": "html"
     }
   ],
+  "formattingProviders": [
+    {
+      "id": "html.format.html",
+      "languageId": "html"
+    }
+  ],
   "hoverProviders": [
     {
       "id": "html.provideHover.html",
